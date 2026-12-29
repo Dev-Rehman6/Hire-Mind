@@ -1,0 +1,30 @@
+.schedules-page { max-width: 800px; margin: 0 auto; padding: 28px 24px; }
+
+.page-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.page-header h2 { font-size: 22px; font-weight: 700; }
+
+.add-slot-card { background: #fff; border-radius: 10px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 28px; }
+.add-slot-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+.add-slot-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.add-slot-form input[type="datetime-local"] { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+
+.slots-section { margin-bottom: 28px; }
+.slots-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.free   { background: #10b981; }
+.dot.booked { background: #f59e0b; }
+
+.slots-list { display: flex; flex-direction: column; gap: 8px; }
+
+.slot-card { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; }
+.slot-card.free   { border-left: 4px solid #10b981; }
+.slot-card.booked { border-left: 4px solid #f59e0b; }
+
+.slot-time { font-size: 14px; font-weight: 600; color: #1e293b; }
+.slot-candidate { display: block; font-size: 12px; color: #64748b; margin-top: 4px; }
+.booked-badge { background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+.btn-danger-sm { background: #fee2e2; color: #991b1b; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.btn-danger-sm:hover { background: #fecaca; }
+.muted-text { color: #94a3b8; font-size: 13px; }
+.loading { text-align: center; padding: 60px; color: #94a3b8; }

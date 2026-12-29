@@ -1,0 +1,61 @@
+.create-job-page {
+  max-width: 860px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h2 { font-size: 22px; font-weight: 700; }
+
+.btn-back {
+  background: #e2e8f0;
+  color: #374151;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.btn-back:hover { background: #cbd5e1; }
+
+.create-job-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+textarea { resize: vertical; }
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-actions .btn-primary  { padding: 10px 24px; font-size: 14px; }
+.form-actions .btn-secondary { padding: 10px 20px; font-size: 14px; }

@@ -1,0 +1,914 @@
+2026-12-28T20:49:00.280+05:00  INFO 7328 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Starting HrBackendApplication using Java 21.0.7 with PID 7328 (C:\Users\User\Desktop\New folder (2)\hr-backend\target\classes started by User in C:\Users\User\Desktop\New folder (2)\hr-backend)
+2026-12-28T20:49:00.283+05:00 DEBUG 7328 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-28T20:49:00.298+05:00  INFO 7328 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T20:49:01.538+05:00  INFO 7328 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-28T20:49:01.682+05:00  INFO 7328 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 131 ms. Found 4 MongoDB repository interfaces.
+2026-12-28T20:49:02.541+05:00  INFO 7328 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T20:49:02.563+05:00  INFO 7328 --- [hr-backend] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T20:49:02.564+05:00  INFO 7328 --- [hr-backend] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-28T20:49:02.666+05:00  INFO 7328 --- [hr-backend] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T20:49:02.667+05:00  INFO 7328 --- [hr-backend] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2270 ms
+2026-12-28T20:49:02.954+05:00  INFO 7328 --- [hr-backend] [main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.2"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@3520963d, com.mongodb.Jep395RecordCodecProvider@388d14e, com.mongodb.KotlinCodecProvider@1cd43562]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-12-28T20:49:03.004+05:00  INFO 7328 --- [hr-backend] [cluster-ClusterId{value='6b3284ee26e1865f193f672f', description='null'}-localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=42484300}
+2026-12-28T20:49:03.537+05:00 DEBUG 7328 --- [hr-backend] [main] c.r.hr_backend.security.JwtFilter        : Filter 'jwtFilter' configured for use
+2026-12-28T20:49:03.696+05:00  WARN 7328 --- [hr-backend] [main] c.r.h.service.GoogleSheetsService        : Google Sheets init failed (check service-account.json & sheet ID): src\main\resources\service-account.json (The system cannot find the file specified)
+2026-12-28T20:49:04.093+05:00  INFO 7328 --- [hr-backend] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5be51aa, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3302035b, org.springframework.security.web.context.SecurityContextHolderFilter@4c063cb9, org.springframework.security.web.header.HeaderWriterFilter@71b26880, org.springframework.web.filter.CorsFilter@6c5747db, org.springframework.security.web.authentication.logout.LogoutFilter@bf2aa32, com.recruitment.hr_backend.security.JwtFilter@209f3887, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@26bb92e2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@18907af2, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@750cd36d, org.springframework.security.web.session.SessionManagementFilter@5b322873, org.springframework.security.web.access.ExceptionTranslationFilter@7f1f60a0, org.springframework.security.web.access.intercept.AuthorizationFilter@634aa81e]
+2026-12-28T20:49:04.414+05:00  INFO 7328 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-28T20:49:04.427+05:00  INFO 7328 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Started HrBackendApplication in 4.936 seconds (process running for 5.731)
+2026-12-28T20:49:04.435+05:00  INFO 7328 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:49:04.435+05:00  INFO 7328 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:49:06.149+05:00 ERROR 7328 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email fetch failed: [AUTHENTICATIONFAILED] Invalid credentials (Failure)
+
+jakarta.mail.AuthenticationFailedException: [AUTHENTICATIONFAILED] Invalid credentials (Failure)
+	at com.sun.mail.imap.IMAPStore.protocolConnect(IMAPStore.java:708) ~[jakarta.mail-2.0.1.jar:2.0.1]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar:na]
+	at jakarta.mail.Service.connect(Service.java:225) ~[jakarta.mail-2.0.3.jar:na]
+	at com.recruitment.hr_backend.service.EmailCvParserService.connectToMailbox(EmailCvParserService.java:263) ~[classes/:na]
+	at com.recruitment.hr_backend.service.EmailCvParserService.fetchAndParseEmails(EmailCvParserService.java:69) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130) ~[spring-context-6.1.6.jar:6.1.6]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124) ~[spring-context-6.1.6.jar:6.1.6]
+	at io.micrometer.observation.Observation.observe(Observation.java:499) ~[micrometer-observation-1.12.5.jar:1.12.5]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124) ~[spring-context-6.1.6.jar:6.1.6]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-6.1.6.jar:6.1.6]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-28T20:49:06.182+05:00  INFO 7328 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T20:49:26.811+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T20:49:26.812+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T20:49:26.813+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-28T20:49:26.863+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:49:26.864+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:49:28.097+05:00 ERROR 7328 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Email fetch failed: [AUTHENTICATIONFAILED] Invalid credentials (Failure)
+
+jakarta.mail.AuthenticationFailedException: [AUTHENTICATIONFAILED] Invalid credentials (Failure)
+	at com.sun.mail.imap.IMAPStore.protocolConnect(IMAPStore.java:708) ~[jakarta.mail-2.0.1.jar:2.0.1]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar:na]
+	at jakarta.mail.Service.connect(Service.java:225) ~[jakarta.mail-2.0.3.jar:na]
+	at com.recruitment.hr_backend.service.EmailCvParserService.connectToMailbox(EmailCvParserService.java:263) ~[classes/:na]
+	at com.recruitment.hr_backend.service.EmailCvParserService.fetchAndParseEmails(EmailCvParserService.java:69) ~[classes/:na]
+	at com.recruitment.hr_backend.controller.EmailTriggerController.trigger(EmailTriggerController.java:20) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.20.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.20.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at com.recruitment.hr_backend.security.JwtFilter.doFilterInternal(JwtFilter.java:47) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.2.4.jar:6.2.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.6.jar:6.1.6]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.20.jar:10.1.20]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-28T20:49:28.109+05:00  INFO 7328 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T20:54:11.945+05:00  INFO 10040 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Starting HrBackendApplication using Java 21.0.7 with PID 10040 (C:\Users\User\Desktop\New folder (2)\hr-backend\target\classes started by User in C:\Users\User\Desktop\New folder (2)\hr-backend)
+2026-12-28T20:54:11.964+05:00 DEBUG 10040 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-28T20:54:11.968+05:00  INFO 10040 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T20:54:13.212+05:00  INFO 10040 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-28T20:54:13.314+05:00  INFO 10040 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 95 ms. Found 4 MongoDB repository interfaces.
+2026-12-28T20:54:14.067+05:00  INFO 10040 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T20:54:14.090+05:00  INFO 10040 --- [hr-backend] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T20:54:14.091+05:00  INFO 10040 --- [hr-backend] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-28T20:54:14.196+05:00  INFO 10040 --- [hr-backend] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T20:54:14.197+05:00  INFO 10040 --- [hr-backend] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2109 ms
+2026-12-28T20:54:14.472+05:00  INFO 10040 --- [hr-backend] [main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.2"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@3520963d, com.mongodb.Jep395RecordCodecProvider@388d14e, com.mongodb.KotlinCodecProvider@1cd43562]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-12-28T20:54:14.517+05:00  INFO 10040 --- [hr-backend] [cluster-ClusterId{value='6b3286262ab1522070b94f01', description='null'}-localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=39598500}
+2026-12-28T20:54:14.990+05:00 DEBUG 10040 --- [hr-backend] [main] c.r.hr_backend.security.JwtFilter        : Filter 'jwtFilter' configured for use
+2026-12-28T20:54:15.180+05:00  WARN 10040 --- [hr-backend] [main] c.r.h.service.GoogleSheetsService        : Google Sheets init failed (check service-account.json & sheet ID): src\main\resources\service-account.json (The system cannot find the file specified)
+2026-12-28T20:54:15.547+05:00  INFO 10040 --- [hr-backend] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3302035b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6c5747db, org.springframework.security.web.context.SecurityContextHolderFilter@63de4fa, org.springframework.security.web.header.HeaderWriterFilter@14a1769d, org.springframework.web.filter.CorsFilter@750cd36d, org.springframework.security.web.authentication.logout.LogoutFilter@56da96b3, com.recruitment.hr_backend.security.JwtFilter@7d1c164a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@18907af2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@658e7ead, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2c8ff67, org.springframework.security.web.session.SessionManagementFilter@35e2b89f, org.springframework.security.web.access.ExceptionTranslationFilter@77ea806f, org.springframework.security.web.access.intercept.AuthorizationFilter@74b1838]
+2026-12-28T20:54:15.886+05:00  INFO 10040 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-28T20:54:15.900+05:00  INFO 10040 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Started HrBackendApplication in 5.793 seconds (process running for 6.671)
+2026-12-28T20:54:15.909+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:54:15.909+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:54:18.025+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T20:54:18.332+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 180
+2026-12-28T20:54:18.596+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 68
+2026-12-28T20:54:18.744+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs found: 0
+2026-12-28T20:54:18.745+05:00  WARN 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No OPEN jobs found — cannot match CV to any job.
+2026-12-28T20:54:19.187+05:00  INFO 10040 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T20:54:34.055+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T20:54:34.055+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T20:54:34.057+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-28T20:54:34.218+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:54:34.219+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:54:36.174+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T20:54:36.632+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 180
+2026-12-28T20:54:36.920+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Unread emails found: 68
+2026-12-28T20:54:36.936+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Open jobs found: 0
+2026-12-28T20:54:36.939+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : No OPEN jobs found — cannot match CV to any job.
+2026-12-28T20:54:37.447+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T20:55:37.131+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:55:37.132+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:55:38.611+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T20:55:38.860+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Total messages in inbox: 180
+2026-12-28T20:55:39.115+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Unread emails found: 68
+2026-12-28T20:55:39.135+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Open jobs found: 1
+2026-12-28T20:55:39.136+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Target job: 'Backend Developer' (Junior)
+2026-12-28T20:55:39.548+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Welcome to join WPS Office' from='WPS Office <noreply_intl@wps.com>'
+2026-12-28T20:55:39.549+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:41.294+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Welcome to join WPS Office'
+2026-12-28T20:55:41.296+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:41.716+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:41.971+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='New to Canva? Start here 👉' from='Canva <welcome@engage.canva.com>'
+2026-12-28T20:55:41.972+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:44.864+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'New to Canva? Start here 👉'
+2026-12-28T20:55:44.864+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:45.159+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:45.519+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Ask anything – really' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:55:45.521+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:46.360+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (30743 chars). Sending to AI...
+2026-12-28T20:55:47.254+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:55:47.254+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:55:47.533+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:47.873+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='You’re here! But not designing yet?' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:55:47.875+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:50.261+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'You’re here! But not designing yet?'
+2026-12-28T20:55:50.263+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:50.685+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:50.938+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='You have unused AI feature credits' from='Canva <product@engage.canva.com>'
+2026-12-28T20:55:50.940+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:52.848+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'You have unused AI feature credits'
+2026-12-28T20:55:52.854+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:53.115+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:53.369+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Follow the path for new skills 👀' from='Canva Design School <canvadesignschool@engage.canva.com>'
+2026-12-28T20:55:53.374+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:55.350+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Follow the path for new skills 👀'
+2026-12-28T20:55:55.351+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:55.593+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:55.827+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Abdur, want to try something new?' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:55:55.832+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:55:58.114+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Abdur, want to try something new?'
+2026-12-28T20:55:58.114+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:55:58.360+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:55:58.607+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey, we have a question for you 🤔' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:55:58.608+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:00.129+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (56528 chars). Sending to AI...
+2026-12-28T20:56:00.716+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:00.717+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:00.976+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:01.223+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Imagination takes the stage soon 🎉 #CanvaWorldTour' from='Canva World Tour <canvaworldtour@engage.canva.com>'
+2026-12-28T20:56:01.224+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:02.973+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Imagination takes the stage soon 🎉 #CanvaWorldTour'
+2026-12-28T20:56:02.974+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:03.263+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:03.560+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Unlock the top 3 premium Canva features 🔓' from='Canva <start@engage.canva.com>'
+2026-12-28T20:56:03.564+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:06.952+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Unlock the top 3 premium Canva features 🔓'
+2026-12-28T20:56:06.953+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:07.190+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:07.467+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Explore Canva's integrations and apps' from='Canva Design School <canvadesignschool@engage.canva.com>'
+2026-12-28T20:56:07.468+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:10.144+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (117342 chars). Sending to AI...
+2026-12-28T20:56:10.893+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:10.921+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:11.149+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:11.405+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='A surprise inside: Custom picks for you, Abdur' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:11.410+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:13.380+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'A surprise inside: Custom picks for you, Abdur'
+2026-12-28T20:56:13.381+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:13.684+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:14.594+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Canva 🤝 Your favorite apps and integratons' from='Canva Design School <canvadesignschool@engage.canva.com>'
+2026-12-28T20:56:14.595+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:18.964+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (106757 chars). Sending to AI...
+2026-12-28T20:56:20.649+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:20.651+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:21.008+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:21.269+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey, we have a question for you 🤔' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:21.273+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:23.132+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (56549 chars). Sending to AI...
+2026-12-28T20:56:23.766+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:23.767+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:24.059+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:24.291+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='New features waiting inside for you 👀' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:24.292+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:26.239+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'New features waiting inside for you 👀'
+2026-12-28T20:56:26.239+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:26.475+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:26.708+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Level up your docs with visuals' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:26.708+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:28.996+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Level up your docs with visuals'
+2026-12-28T20:56:28.997+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:29.288+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:29.635+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Was your Canva wish granted? 🪄' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:29.636+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:31.724+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Was your Canva wish granted? 🪄'
+2026-12-28T20:56:31.725+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:31.962+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:32.187+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='You have unused AI feature credits' from='Canva <product@engage.canva.com>'
+2026-12-28T20:56:32.193+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:33.974+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'You have unused AI feature credits'
+2026-12-28T20:56:33.974+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:34.209+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:34.441+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey, we have a question for you 🤔' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:34.442+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:35.840+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (56528 chars). Sending to AI...
+2026-12-28T20:56:36.444+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:36.448+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:36.750+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:36.985+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Ooh, your Design DNA results are in! ✨' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:36.985+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:39.300+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Ooh, your Design DNA results are in! ✨'
+2026-12-28T20:56:39.302+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:39.595+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:39.842+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Abdur, what made your 2025 special?' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:39.844+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:41.974+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Abdur, what made your 2025 special?'
+2026-12-28T20:56:41.975+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:42.214+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:42.519+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Level up your docs with visuals' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:42.519+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:44.709+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Level up your docs with visuals'
+2026-12-28T20:56:44.712+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:44.946+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:45.208+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Welcome to MongoDB Atlas. Let's get started.' from='MongoDB <mongodb@team.mongodb.com>'
+2026-12-28T20:56:45.210+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:46.723+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Welcome to MongoDB Atlas. Let's get started.'
+2026-12-28T20:56:46.723+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:46.966+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:47.196+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Important developer resources for you!' from='MongoDB <mongodb@team.mongodb.com>'
+2026-12-28T20:56:47.198+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:49.295+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Important developer resources for you!'
+2026-12-28T20:56:49.296+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:49.529+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:49.762+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Use ChatGPT to make life easier' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:56:49.763+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:51.053+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (39422 chars). Sending to AI...
+2026-12-28T20:56:51.689+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:51.693+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:51.928+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:52.183+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Start something with Canva Design Trends' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:56:52.184+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:54.155+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Start something with Canva Design Trends'
+2026-12-28T20:56:54.158+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:54.417+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:54.658+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Your Instagram password has been changed' from='Instagram <no-reply@mail.instagram.com>'
+2026-12-28T20:56:54.664+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:55.384+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (6039 chars). Sending to AI...
+2026-12-28T20:56:55.765+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:56:55.766+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:56:56.104+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:56.374+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='You have unused AI feature credits' from='Canva <product@engage.canva.com>'
+2026-12-28T20:56:56.375+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:56:58.387+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'You have unused AI feature credits'
+2026-12-28T20:56:58.388+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:56:58.630+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:56:58.919+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Welcome to Perplexity' from='Perplexity <team@mail.perplexity.ai>'
+2026-12-28T20:56:58.926+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:00.659+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Welcome to Perplexity'
+2026-12-28T20:57:00.659+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:00.984+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:01.395+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='The browser users never switch from' from='Perplexity <team@mail.perplexity.ai>'
+2026-12-28T20:57:01.395+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:03.698+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'The browser users never switch from'
+2026-12-28T20:57:03.698+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:04.008+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:04.576+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey, we have a question for you 🤔' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:57:04.576+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:06.541+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (53798 chars). Sending to AI...
+2026-12-28T20:57:07.127+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:07.127+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:07.647+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:07.967+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Your Comet assistant is waiting' from='Perplexity <team@mail.perplexity.ai>'
+2026-12-28T20:57:07.976+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:09.796+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your Comet assistant is waiting'
+2026-12-28T20:57:09.797+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:10.046+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:10.612+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey Abdur, we miss you...' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:57:10.613+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:12.652+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Hey Abdur, we miss you...'
+2026-12-28T20:57:12.652+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:12.908+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:13.169+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Edit like a pro with our powerful video editor' from='Canva <product@engage.canva.com>'
+2026-12-28T20:57:13.170+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:15.125+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Edit like a pro with our powerful video editor'
+2026-12-28T20:57:15.126+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:15.517+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:15.841+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Your paused Supabase project is being permanently frozen soon' from='Supabase <noreply@supabase.com>'
+2026-12-28T20:57:15.842+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:17.311+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your paused Supabase project is being permanently frozen soon'
+2026-12-28T20:57:17.313+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:17.588+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:17.975+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Hey Abdur, we miss you...' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:57:17.976+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:19.935+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Hey Abdur, we miss you...'
+2026-12-28T20:57:19.936+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:20.185+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:20.442+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Make a quiz from your notes' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:57:20.443+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:21.962+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (51791 chars). Sending to AI...
+2026-12-28T20:57:22.571+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:22.571+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:22.833+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:23.070+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Look what you can do now' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:57:23.072+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:25.408+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (96964 chars). Sending to AI...
+2026-12-28T20:57:26.220+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:26.221+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:26.496+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:26.747+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Meet new learning buddies this Canva World Tour' from='Canva World Tour <canvaworldtour@engage.canva.com>'
+2026-12-28T20:57:26.749+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:28.842+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Meet new learning buddies this Canva World Tour'
+2026-12-28T20:57:28.844+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:29.093+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:29.328+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Give us 90 secs. We’ll give you a new skill. 📹' from='Canva Design School <canvadesignschool@engage.canva.com>'
+2026-12-28T20:57:29.330+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:31.680+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Give us 90 secs. We’ll give you a new skill. 📹'
+2026-12-28T20:57:31.681+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:31.915+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:32.160+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Welcome to n8n, Abdur' from='Liam from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:32.162+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:33.899+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Welcome to n8n, Abdur'
+2026-12-28T20:57:33.899+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:34.144+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:34.427+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Making automation safe and scalable.' from='Liam from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:34.427+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:35.634+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Making automation safe and scalable.'
+2026-12-28T20:57:35.634+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:35.873+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:36.098+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='n8n in the wild' from='Liam from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:36.099+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:37.208+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'n8n in the wild'
+2026-12-28T20:57:37.210+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:37.445+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:37.708+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='How we use n8n' from='"n8n.io" <hello@info.n8n.io>'
+2026-12-28T20:57:37.709+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:39.163+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'How we use n8n'
+2026-12-28T20:57:39.164+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:39.409+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:39.673+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Your n8n trial ends soon (it’s been fun, right?)' from='Liam from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:39.673+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:40.780+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your n8n trial ends soon (it’s been fun, right?)'
+2026-12-28T20:57:40.780+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:41.077+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:41.308+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Your n8n trial has ended' from='Liam from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:41.309+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:42.493+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your n8n trial has ended'
+2026-12-28T20:57:42.500+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:42.751+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:42.986+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Security update applied to your n8n instance' from='n8n Security <no-reply@n8n.io>'
+2026-12-28T20:57:42.988+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:43.866+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Security update applied to your n8n instance'
+2026-12-28T20:57:43.867+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:44.100+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:44.336+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='n8n - Feedback in 2 clicks' from='Max from n8n <onboarding@info.n8n.io>'
+2026-12-28T20:57:44.336+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:45.481+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'n8n - Feedback in 2 clicks'
+2026-12-28T20:57:45.482+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:45.934+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:46.274+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='4 new image styles to try' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:57:46.274+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:48.158+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (63059 chars). Sending to AI...
+2026-12-28T20:57:48.782+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:48.782+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:49.530+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:50.262+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Got a product in market?' from='Stitch <stitch-noreply@google.com>'
+2026-12-28T20:57:50.280+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:51.727+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Got a product in market?'
+2026-12-28T20:57:51.728+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:52.076+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:52.481+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='4 new image styles to try' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:57:52.485+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:54.651+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (63256 chars). Sending to AI...
+2026-12-28T20:57:55.288+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:55.289+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:55.525+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:55.784+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='An important update about your Instagram account settings' from='Instagram <no-reply@mail.instagram.com>'
+2026-12-28T20:57:55.784+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:56.338+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (7909 chars). Sending to AI...
+2026-12-28T20:57:56.752+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:57:56.754+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:57:56.991+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:57.221+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Supa Update November 2026' from='Supabase <welcome@supabase.com>'
+2026-12-28T20:57:57.222+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:57:58.987+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Supa Update November 2026'
+2026-12-28T20:57:58.988+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:57:59.242+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:57:59.472+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='4 new image styles to try' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:57:59.537+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:01.131+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (63119 chars). Sending to AI...
+2026-12-28T20:58:01.766+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:01.766+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:02.017+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:02.263+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Less to-do. More ta-da.' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:58:02.264+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:04.076+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (70598 chars). Sending to AI...
+2026-12-28T20:58:04.718+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:04.719+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:04.951+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:05.191+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='An important update about your Instagram account settings' from='Instagram <no-reply@mail.instagram.com>'
+2026-12-28T20:58:05.191+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:05.766+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (7936 chars). Sending to AI...
+2026-12-28T20:58:06.250+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:06.251+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:06.498+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:06.776+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='4 new image styles to try' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:58:06.776+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:08.571+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (63212 chars). Sending to AI...
+2026-12-28T20:58:09.241+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:09.241+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:09.484+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:09.711+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='4 new image styles to try' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:58:09.711+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:11.531+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (66202 chars). Sending to AI...
+2026-12-28T20:58:12.184+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:12.184+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:12.540+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:12.773+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Gift ideas for them, price drops for you' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:58:12.774+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:14.856+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (81759 chars). Sending to AI...
+2026-12-28T20:58:15.496+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:15.499+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:15.743+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:16.108+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Upcoming changes to Google Play purchase verification' from='Google Play <googleplay-noreply@google.com>'
+2026-12-28T20:58:16.108+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:17.730+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Upcoming changes to Google Play purchase verification'
+2026-12-28T20:58:17.730+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:58:18.091+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:18.469+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='A headshot for your job search' from='Jojo Galang <jojo.galang@g6stud.io>'
+2026-12-28T20:58:18.470+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:20.454+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'A headshot for your job search'
+2026-12-28T20:58:20.456+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:58:20.847+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:21.446+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Meet Cora 👋' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:58:21.447+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:24.699+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Meet Cora 👋'
+2026-12-28T20:58:24.701+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:58:24.939+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:25.183+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='More access to advanced tools' from='ChatGPT <noreply@email.openai.com>'
+2026-12-28T20:58:25.205+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:26.571+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : CV text extracted (48708 chars). Sending to AI...
+2026-12-28T20:58:27.115+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.hr_backend.service.AiParserService   : AI CV parsing failed: Cannot invoke "com.fasterxml.jackson.databind.JsonNode.path(String)" because the return value of "com.fasterxml.jackson.databind.JsonNode.get(int)" is null
+2026-12-28T20:58:27.115+05:00 ERROR 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:58:27.396+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:27.653+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='Supa Update December 2026' from='Supabase <welcome@supabase.com>'
+2026-12-28T20:58:27.653+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:29.979+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Supa Update December 2026'
+2026-12-28T20:58:29.979+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:58:30.280+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:58:30.544+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Processing email: subject='We're updating our Terms of Service' from='Perplexity <noreply@notices.perplexity.ai>'
+2026-12-28T20:58:30.544+05:00  INFO 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:58:31.873+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'We're updating our Terms of Service'
+2026-12-28T20:58:31.873+05:00  WARN 10040 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:59:05.301+05:00  INFO 11244 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Starting HrBackendApplication using Java 21.0.7 with PID 11244 (C:\Users\User\Desktop\New folder (2)\hr-backend\target\classes started by User in C:\Users\User\Desktop\New folder (2)\hr-backend)
+2026-12-28T20:59:05.308+05:00 DEBUG 11244 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-28T20:59:05.312+05:00  INFO 11244 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T20:59:06.558+05:00  INFO 11244 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-28T20:59:06.696+05:00  INFO 11244 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 132 ms. Found 4 MongoDB repository interfaces.
+2026-12-28T20:59:07.591+05:00  INFO 11244 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T20:59:07.614+05:00  INFO 11244 --- [hr-backend] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T20:59:07.615+05:00  INFO 11244 --- [hr-backend] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-28T20:59:07.748+05:00  INFO 11244 --- [hr-backend] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T20:59:07.749+05:00  INFO 11244 --- [hr-backend] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2349 ms
+2026-12-28T20:59:08.049+05:00  INFO 11244 --- [hr-backend] [main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.2"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@66813e6e, com.mongodb.Jep395RecordCodecProvider@dab1f89, com.mongodb.KotlinCodecProvider@3a17b2e3]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-12-28T20:59:08.096+05:00  INFO 11244 --- [hr-backend] [cluster-ClusterId{value='6b32874b4f0584452e3454f7', description='null'}-localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=41506500}
+2026-12-28T20:59:08.626+05:00 DEBUG 11244 --- [hr-backend] [main] c.r.hr_backend.security.JwtFilter        : Filter 'jwtFilter' configured for use
+2026-12-28T20:59:08.820+05:00  WARN 11244 --- [hr-backend] [main] c.r.h.service.GoogleSheetsService        : Google Sheets init failed (check service-account.json & sheet ID): src\main\resources\service-account.json (The system cannot find the file specified)
+2026-12-28T20:59:09.306+05:00  INFO 11244 --- [hr-backend] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7e747037, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4d0e1a9a, org.springframework.security.web.context.SecurityContextHolderFilter@33751d49, org.springframework.security.web.header.HeaderWriterFilter@3c28181b, org.springframework.web.filter.CorsFilter@25218a4d, org.springframework.security.web.authentication.logout.LogoutFilter@1152900, com.recruitment.hr_backend.security.JwtFilter@450f0235, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4eeb14e0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@26ca12a2, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@bf2aa32, org.springframework.security.web.session.SessionManagementFilter@71b26880, org.springframework.security.web.access.ExceptionTranslationFilter@7a1371, org.springframework.security.web.access.intercept.AuthorizationFilter@69eb544f]
+2026-12-28T20:59:09.729+05:00  INFO 11244 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-28T20:59:09.744+05:00  INFO 11244 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Started HrBackendApplication in 5.138 seconds (process running for 5.831)
+2026-12-28T20:59:09.751+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:59:09.752+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:59:11.676+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T20:59:11.978+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 181
+2026-12-28T20:59:12.235+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 3
+2026-12-28T20:59:12.421+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs found: 1
+2026-12-28T20:59:12.421+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Target job: 'Backend Developer' (Junior)
+2026-12-28T20:59:12.698+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing email: subject='Family slideshow, anyone? 👀' from='Canva <marketing@engage.canva.com>'
+2026-12-28T20:59:12.701+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:59:14.654+05:00  WARN 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Family slideshow, anyone? 👀'
+2026-12-28T20:59:14.654+05:00  WARN 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:59:14.894+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:59:15.137+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing email: subject='Applying for a beckend developer position' from='Abdur Rehman <abdurrehmanmazharhussain5@gmail.com>'
+2026-12-28T20:59:15.138+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:59:15.552+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T20:59:15.554+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T20:59:15.557+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-28T20:59:15.633+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T20:59:15.633+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T20:59:17.274+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T20:59:17.562+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Total messages in inbox: 181
+2026-12-28T20:59:17.786+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Unread emails found: 1
+2026-12-28T20:59:17.795+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Open jobs found: 1
+2026-12-28T20:59:17.796+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Target job: 'Backend Developer' (Junior)
+2026-12-28T20:59:18.040+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Processing email: subject='Your Google Account was recovered successfully' from='Google <no-reply@accounts.google.com>'
+2026-12-28T20:59:18.042+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:59:18.929+05:00  WARN 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your Google Account was recovered successfully'
+2026-12-28T20:59:18.937+05:00  WARN 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:59:19.167+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:59:19.638+05:00  INFO 11244 --- [hr-backend] [http-nio-8080-exec-2] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T20:59:30.987+05:00  WARN 11244 --- [hr-backend] [scheduling-1] o.a.p.p.font.FileSystemFontProvider      : 241 new fonts found, font cache will be re-built
+2026-12-28T20:59:30.987+05:00  WARN 11244 --- [hr-backend] [scheduling-1] o.a.p.p.font.FileSystemFontProvider      : Building on-disk font cache, this may take a while
+2026-12-28T20:59:31.483+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:31.934+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.PostScriptTable   : No PostScript name data is provided for the font InkFree
+2026-12-28T20:59:32.612+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:32.639+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:32.668+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:33.495+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:33.497+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:33.664+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.206+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.231+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.286+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.455+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.487+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.558+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.587+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.650+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.669+05:00  WARN 11244 --- [hr-backend] [scheduling-1] org.apache.fontbox.ttf.CmapSubtable      : Format 14 cmap table is not supported and will be ignored
+2026-12-28T20:59:34.708+05:00  WARN 11244 --- [hr-backend] [scheduling-1] o.a.p.p.font.FileSystemFontProvider      : Finished building on-disk font cache, found 278 fonts
+2026-12-28T20:59:34.905+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : CV text extracted (3733 chars). Sending to AI...
+2026-12-28T20:59:35.509+05:00 DEBUG 11244 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini raw response: {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+2026-12-28T20:59:35.537+05:00 ERROR 11244 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini API error: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-28T20:59:35.540+05:00 ERROR 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : AI parsing returned null. Check Gemini API key.
+2026-12-28T20:59:35.910+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:59:36.164+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing email: subject='Your Google Account was recovered successfully' from='Google <no-reply@accounts.google.com>'
+2026-12-28T20:59:36.165+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T20:59:38.064+05:00  WARN 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No CV attachment found (PDF/DOCX) in email: 'Your Google Account was recovered successfully'
+2026-12-28T20:59:38.065+05:00  WARN 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Make sure attachment is .pdf or .docx format.
+2026-12-28T20:59:38.494+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T20:59:39.004+05:00  INFO 11244 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:04:35.190+05:00  INFO 15136 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Starting HrBackendApplication using Java 21.0.7 with PID 15136 (C:\Users\User\Desktop\New folder (2)\hr-backend\target\classes started by User in C:\Users\User\Desktop\New folder (2)\hr-backend)
+2026-12-28T21:04:35.193+05:00 DEBUG 15136 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-28T21:04:35.197+05:00  INFO 15136 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T21:04:36.902+05:00  INFO 15136 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-28T21:04:37.020+05:00  INFO 15136 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 110 ms. Found 4 MongoDB repository interfaces.
+2026-12-28T21:04:37.947+05:00  INFO 15136 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T21:04:37.967+05:00  INFO 15136 --- [hr-backend] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T21:04:37.968+05:00  INFO 15136 --- [hr-backend] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-28T21:04:38.076+05:00  INFO 15136 --- [hr-backend] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T21:04:38.076+05:00  INFO 15136 --- [hr-backend] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2765 ms
+2026-12-28T21:04:38.586+05:00  INFO 15136 --- [hr-backend] [main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.2"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@47f04e4d, com.mongodb.Jep395RecordCodecProvider@3520963d, com.mongodb.KotlinCodecProvider@388d14e]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-12-28T21:04:38.628+05:00  INFO 15136 --- [hr-backend] [cluster-ClusterId{value='6b32889647fc1c269eac0524', description='null'}-localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=38150200}
+2026-12-28T21:04:39.119+05:00 DEBUG 15136 --- [hr-backend] [main] c.r.hr_backend.security.JwtFilter        : Filter 'jwtFilter' configured for use
+2026-12-28T21:04:39.392+05:00  WARN 15136 --- [hr-backend] [main] c.r.h.service.GoogleSheetsService        : Google Sheets init failed (check service-account.json & sheet ID): src\main\resources\service-account.json (The system cannot find the file specified)
+2026-12-28T21:04:40.009+05:00  INFO 15136 --- [hr-backend] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@59ec7020, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@23f60b7d, org.springframework.security.web.context.SecurityContextHolderFilter@4c5da4f9, org.springframework.security.web.header.HeaderWriterFilter@3e151e1f, org.springframework.web.filter.CorsFilter@2ba9f986, org.springframework.security.web.authentication.logout.LogoutFilter@66234b0f, com.recruitment.hr_backend.security.JwtFilter@5db948c9, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@70d3cdbf, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@72a7aa4f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4aa3fc9a, org.springframework.security.web.session.SessionManagementFilter@7606bd03, org.springframework.security.web.access.ExceptionTranslationFilter@7ef41ca2, org.springframework.security.web.access.intercept.AuthorizationFilter@426710f0]
+2026-12-28T21:04:40.423+05:00  INFO 15136 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-28T21:04:40.440+05:00  INFO 15136 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Started HrBackendApplication in 6.303 seconds (process running for 7.057)
+2026-12-28T21:04:40.447+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:04:40.449+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:04:42.569+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:04:42.844+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 181
+2026-12-28T21:04:43.099+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:04:43.108+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:04:43.594+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:04:49.731+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T21:04:49.731+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T21:04:49.733+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-28T21:04:49.787+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:04:49.787+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:04:53.433+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:04:55.705+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 181
+2026-12-28T21:04:56.444+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:04:56.468+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:04:57.852+05:00  INFO 15136 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:04:57.897+05:00  WARN 15136 --- [hr-backend] [http-nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.context.request.async.AsyncRequestNotUsableException: ServletOutputStream failed to flush: java.io.IOException: Connection reset by peer]
+2026-12-28T21:09:40.452+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:09:40.452+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:09:42.215+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:09:42.615+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:09:42.879+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 2
+2026-12-28T21:09:42.888+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs found: 1
+2026-12-28T21:09:43.198+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing email: subject='Applying for a backend developer position' from='Abdur Rehman <abdurrehmanmazharhussain5@gmail.com>'
+2026-12-28T21:09:43.200+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Matched job: 'Backend Developer' (Junior)
+2026-12-28T21:09:43.202+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T21:09:58.004+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : CV text extracted (3733 chars). Sending to AI...
+2026-12-28T21:09:58.891+05:00 DEBUG 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini response (first 300 chars): {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+2026-12-28T21:09:58.898+05:00 ERROR 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini API error: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-28T21:09:58.903+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Using fallback CV parser...
+2026-12-28T21:09:58.908+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Fallback parse complete — name: ABDUR REHMAN, email: abdur.03.2006@gmail.com, skills: 17, fitScore: 90
+2026-12-28T21:09:58.921+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : AI response: {"email":"abdur.03.2006@gmail.com","name":"ABDUR REHMAN","skills":["Java","Spring","Python","Javascript","React","Node","Mongodb","Mysql","Git","Html","Css","Rest","Api","Sql","C#",".net","Microservices"],"fitScore":90,"aiComments":"Auto-parsed (Gemini unavailable). Found 17 matching skills. Configure Gemini API key for accurate scoring."}
+2026-12-28T21:09:58.922+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Parsed — Name: ABDUR REHMAN, Email: abdur.03.2006@gmail.com, FitScore: 90
+2026-12-28T21:09:59.002+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Application saved to DB. ID: 6b3289d647fc1c269eac0525
+2026-12-28T21:09:59.003+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : FitScore 90 >= threshold 70. Auto-scheduling...
+2026-12-28T21:09:59.010+05:00  WARN 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No free slots for ABDUR REHMAN
+2026-12-28T21:09:59.493+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T21:09:59.752+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing email: subject='Applying for a backend developer' from='Abdur Rehman <abdurrehmanmazharhussain5@gmail.com>'
+2026-12-28T21:09:59.755+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Matched job: 'Backend Developer' (Junior)
+2026-12-28T21:09:59.756+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Extracting attachment from email...
+2026-12-28T21:10:12.855+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : CV text extracted (3733 chars). Sending to AI...
+2026-12-28T21:10:13.215+05:00 DEBUG 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini response (first 300 chars): {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+2026-12-28T21:10:13.216+05:00 ERROR 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini API error: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-28T21:10:13.217+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Using fallback CV parser...
+2026-12-28T21:10:13.219+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Fallback parse complete — name: ABDUR REHMAN, email: abdur.03.2006@gmail.com, skills: 17, fitScore: 90
+2026-12-28T21:10:13.219+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : AI response: {"email":"abdur.03.2006@gmail.com","name":"ABDUR REHMAN","skills":["Java","Spring","Python","Javascript","React","Node","Mongodb","Mysql","Git","Html","Css","Rest","Api","Sql","C#",".net","Microservices"],"fitScore":90,"aiComments":"Auto-parsed (Gemini unavailable). Found 17 matching skills. Configure Gemini API key for accurate scoring."}
+2026-12-28T21:10:13.220+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Parsed — Name: ABDUR REHMAN, Email: abdur.03.2006@gmail.com, FitScore: 90
+2026-12-28T21:10:13.238+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Duplicate: abdur.03.2006@gmail.com already applied for 'Backend Developer'. Skipping.
+2026-12-28T21:10:13.485+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Email marked as read.
+2026-12-28T21:10:14.103+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:14:40.473+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:14:40.475+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:14:42.020+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:14:42.268+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:14:42.541+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:14:42.542+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:14:43.004+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:19:40.472+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:19:40.473+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:19:41.959+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:19:42.200+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:19:42.432+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:19:42.433+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:19:42.902+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:24:40.482+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:24:40.483+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:24:45.660+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:24:46.317+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:24:46.905+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:24:46.905+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:24:48.394+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:29:40.496+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:29:40.498+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:29:42.033+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:29:42.286+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:29:42.533+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:29:42.534+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:29:43.012+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:34:40.510+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:34:40.510+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:34:42.566+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:34:42.833+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:34:43.153+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:34:43.154+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:34:43.597+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T21:39:40.511+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T21:39:40.512+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T21:39:42.001+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T21:39:42.279+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T21:39:42.506+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T21:39:42.506+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T21:39:43.006+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:36.081+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:36.081+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:37.822+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:38.099+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:38.363+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:38.363+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:38.895+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:38.908+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:38.909+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:40.942+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:41.284+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:41.611+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:41.612+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:42.226+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:42.226+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:42.227+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:44.205+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:44.518+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:44.819+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:44.820+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:45.411+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:45.412+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:45.412+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:47.497+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:47.820+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:48.184+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:48.187+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:48.827+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:48.836+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:48.850+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:50.716+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:51.019+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:51.308+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:51.314+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:51.894+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:51.895+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:51.895+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:53.350+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:53.592+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:53.843+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:53.844+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:54.302+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:16:54.303+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:16:54.305+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:16:56.221+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:16:56.552+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:16:56.800+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:16:56.800+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:16:57.395+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:19:40.512+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:19:40.513+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com@imap.gmail.com
+2026-12-28T22:19:42.124+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected to mailbox successfully.
+2026-12-28T22:19:42.402+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Total messages in inbox: 182
+2026-12-28T22:19:42.670+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails found: 0
+2026-12-28T22:19:42.670+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails. Nothing to process.
+2026-12-28T22:19:43.195+05:00  INFO 15136 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:23:09.676+05:00  INFO 11560 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Starting HrBackendApplication using Java 21.0.7 with PID 11560 (C:\Users\User\Desktop\New folder (2)\hr-backend\target\classes started by User in C:\Users\User\Desktop\New folder (2)\hr-backend)
+2026-12-28T22:23:09.680+05:00 DEBUG 11560 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-28T22:23:09.684+05:00  INFO 11560 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T22:23:10.865+05:00  INFO 11560 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-28T22:23:10.981+05:00  INFO 11560 --- [hr-backend] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 104 ms. Found 4 MongoDB repository interfaces.
+2026-12-28T22:23:12.098+05:00  INFO 11560 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T22:23:12.118+05:00  INFO 11560 --- [hr-backend] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T22:23:12.118+05:00  INFO 11560 --- [hr-backend] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-28T22:23:12.227+05:00  INFO 11560 --- [hr-backend] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T22:23:12.228+05:00  INFO 11560 --- [hr-backend] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2451 ms
+2026-12-28T22:23:12.532+05:00  INFO 11560 --- [hr-backend] [main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.2"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@58a2d9f9, com.mongodb.Jep395RecordCodecProvider@4337afd, com.mongodb.KotlinCodecProvider@1d02af26]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-12-28T22:23:12.572+05:00  INFO 11560 --- [hr-backend] [cluster-ClusterId{value='6b329b00b5d0d34064baec68', description='null'}-localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=35497300}
+2026-12-28T22:23:13.092+05:00 DEBUG 11560 --- [hr-backend] [main] c.r.hr_backend.security.JwtFilter        : Filter 'jwtFilter' configured for use
+2026-12-28T22:23:13.211+05:00  WARN 11560 --- [hr-backend] [main] c.r.h.service.GoogleSheetsService        : Google Sheets init failed (check service-account.json & sheet ID): src\main\resources\service-account.json (The system cannot find the file specified)
+2026-12-28T22:23:13.759+05:00  INFO 11560 --- [hr-backend] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@40faff12, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@734fbae3, org.springframework.security.web.context.SecurityContextHolderFilter@5e385b6f, org.springframework.security.web.header.HeaderWriterFilter@6d421fe, org.springframework.web.filter.CorsFilter@223967ea, org.springframework.security.web.authentication.logout.LogoutFilter@4d25f816, com.recruitment.hr_backend.security.JwtFilter@18e4674d, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@45dde6ac, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@14ed7ddf, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4a6a6a69, org.springframework.security.web.session.SessionManagementFilter@d969452, org.springframework.security.web.access.ExceptionTranslationFilter@7c7ed72a, org.springframework.security.web.access.intercept.AuthorizationFilter@6c9bf3b5]
+2026-12-28T22:23:14.270+05:00  INFO 11560 --- [hr-backend] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-12-28T22:23:14.282+05:00  INFO 11560 --- [hr-backend] [main] c.r.hr_backend.HrBackendApplication      : Started HrBackendApplication in 5.464 seconds (process running for 6.355)
+2026-12-28T22:23:14.292+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:23:14.292+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:23:17.901+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:23:19.587+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 0
+2026-12-28T22:23:19.594+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails.
+2026-12-28T22:23:20.794+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:23:44.700+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T22:23:44.701+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T22:23:44.703+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-28T22:23:44.762+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:23:44.763+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:23:49.959+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:23:52.242+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : Unread emails: 0
+2026-12-28T22:23:52.243+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : No unread emails.
+2026-12-28T22:23:53.320+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:23:53.360+05:00  WARN 11560 --- [hr-backend] [http-nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.context.request.async.AsyncRequestNotUsableException: ServletOutputStream failed to flush: java.io.IOException: Connection reset by peer]
+2026-12-28T22:28:14.286+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:28:14.287+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:28:15.877+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:28:16.395+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 1
+2026-12-28T22:28:16.401+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs: 0
+2026-12-28T22:28:16.404+05:00  WARN 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No OPEN jobs found.
+2026-12-28T22:28:16.892+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:33:14.295+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:33:14.298+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:33:16.322+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:33:16.990+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 1
+2026-12-28T22:33:16.993+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs: 1
+2026-12-28T22:33:17.625+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing: subject='Applying for a backend developer position' from='Abdur Rehman <abdurrehmanmazharhussain5@gmail.com>'
+2026-12-28T22:33:17.626+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Matched job: 'Backend developer'
+2026-12-28T22:33:35.443+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : CV extracted (3733 chars). Sending to AI...
+2026-12-28T22:33:36.206+05:00 DEBUG 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini response (first 300 chars): {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+2026-12-28T22:33:36.214+05:00 ERROR 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini API error: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-28T22:33:36.218+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Using fallback CV parser...
+2026-12-28T22:33:36.238+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Fallback parse complete — name: ABDUR REHMAN, email: abdur.03.2006@gmail.com, skills: 17, fitScore: 90
+2026-12-28T22:33:36.239+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : AI Result — Name: ABDUR REHMAN, Email: abdur.03.2006@gmail.com, FitScore: 90
+2026-12-28T22:33:36.269+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Application saved. ID: 6b329d70b5d0d34064baec6a
+2026-12-28T22:33:36.269+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : FitScore 90 >= threshold 50. Scheduling interview...
+2026-12-28T22:33:36.276+05:00  WARN 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No free slots for ABDUR REHMAN. Saving as APPLIED only.
+2026-12-28T22:33:37.211+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:34:16.564+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.EmailSenderService         : Email sent to: abdur.03.2006@gmail.com | Subject: Interview Scheduled — Backend developer | HR Recruitment
+2026-12-28T22:34:16.569+05:00  INFO 11560 --- [hr-backend] [http-nio-8080-exec-4] c.r.h.service.ApplicationService         : Manual schedule: ABDUR REHMAN at 2026-12-30T23:34
+2026-12-28T22:38:14.281+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:38:14.283+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:38:18.575+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:38:19.409+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 0
+2026-12-28T22:38:19.410+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails.
+2026-12-28T22:38:20.017+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:43:14.294+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:43:14.297+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:43:16.097+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:43:16.671+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 0
+2026-12-28T22:43:16.672+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : No unread emails.
+2026-12-28T22:43:17.191+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
+2026-12-28T22:48:14.288+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Started ==========
+2026-12-28T22:48:14.291+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connecting to mailbox: abdur.03.2006@gmail.com
+2026-12-28T22:48:16.311+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Connected successfully.
+2026-12-28T22:48:17.153+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Unread emails: 1
+2026-12-28T22:48:17.157+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Open jobs: 1
+2026-12-28T22:48:17.493+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Processing: subject='Applying for a backend developer' from='Abdur Rehman <abdurrehmanmazharhussain5@gmail.com>'
+2026-12-28T22:48:17.496+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Matched job: 'Backend developer'
+2026-12-28T22:48:23.310+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : CV extracted (2981 chars). Sending to AI...
+2026-12-28T22:48:23.841+05:00 DEBUG 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini response (first 300 chars): {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "status": "NOT_FOUND"
+  }
+}
+
+2026-12-28T22:48:23.842+05:00 ERROR 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Gemini API error: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-12-28T22:48:23.843+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Using fallback CV parser...
+2026-12-28T22:48:23.845+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.hr_backend.service.AiParserService   : Fallback parse complete — name: techniques for problem solving., email: unknown@email.com, skills: 0, fitScore: 30
+2026-12-28T22:48:23.845+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : AI Result — Name: techniques for problem solving., Email: unknown@email.com, FitScore: 30
+2026-12-28T22:48:23.854+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : Application saved. ID: 6b32a0e7b5d0d34064baec6c
+2026-12-28T22:48:23.854+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : FitScore 30 < threshold 50. Sending rejection email.
+2026-12-28T22:48:27.167+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailSenderService         : Email sent to: unknown@email.com | Subject: Application Update — Backend developer | HR Recruitment
+2026-12-28T22:48:28.167+05:00  INFO 11560 --- [hr-backend] [scheduling-1] c.r.h.service.EmailCvParserService       : ========== Email CV Parser Finished ==========
