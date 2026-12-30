@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">NexusHR Candidates</string>
+    <string name="tagline">AI-Powered Recruitment Platform</string>
+
+    <!-- Login Screen -->
+    <string name="welcome_title">Welcome Back</string>
+    <string name="welcome_subtitle">Sign in to track applications and discover AI-matched career opportunities</string>
+    <string name="label_email">Email Address</string>
+    <string name="hint_email">candidate@nexushr.com</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">••••••••</string>
+    <string name="btn_login">Sign In</string>
+    <string name="prompt_register">Don\'t have an account?</string>
+    <string name="link_register">Register Now</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join NexusHR to unlock AI job matching and application tracking</string>
+    <string name="label_full_name">Full Name</string>
+    <string name="hint_full_name">John Doe</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="hint_confirm_password">••••••••</string>
+    <string name="btn_register">Create Account</string>
+    <string name="prompt_login">Already have an account?</string>
+    <string name="link_login">Sign In</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_title">Candidate Dashboard</string>
+    <string name="welcome_candidate">Welcome Candidate</string>
+    <string name="account_status">Account Status</string>
+    <string name="auth_status_active">Authentication: JWT Session Active</string>
+    <string name="btn_logout">Logout</string>
+</resources>
